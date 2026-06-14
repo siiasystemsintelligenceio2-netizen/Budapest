@@ -1,0 +1,135 @@
+# CSenses Array Language / CAL-07 - Expanded Cheat Sheet
+
+AMERICAN EAGLESTAR LLC | CSenses Array Language / CAL-07 | AE-CAL-011-358-18-29011-CAL07-STUDY-Z9
+
+## 1. Mental Model
+
+CAL is an English-adjacent proto-language for bounded, ethical, auditable source logic.
+
+Core memory formula:
+
+```text
+SENSE -> TOKENIZE -> NORMALIZE -> PARSE(AST) -> CHECK -> GATE -> MAP -> FORMAT/TRANSPILE -> TRACE -> YIELD -> SEAL -> RELEASE
+```
+
+## 2. Minimal Program
+
+```cal
+MAKE module hello DO
+  SET message AS text = "Hello CAL-07"
+  SAY message
+  YIELD message
+END
+```
+
+## 3. Main Statements
+
+| Statement | Purpose | Pattern |
+|---|---|---|
+| MAKE module | start a program | `MAKE module name DO ... END` |
+| FIELD | bounded Level-Mod field | `FIELD integrity LEVEL 9 LIMIT 0..9` |
+| ETHIC CHECK | ethical state | `ETHIC CHECK consent = true` |
+| SET | assign typed value | `SET message AS text = "Hello"` |
+| WHEN/ELSE | conditional branch | `WHEN integrity >= 8 THEN ... ELSE ... END` |
+| GATE | ethics-gated block | `GATE release WITH ETHIC consent, harm DO ... END` |
+| TRACE | audit log | `TRACE "gate passed"` |
+| SAY | visible output | `SAY message` |
+| YIELD | final return | `YIELD message` |
+
+## 4. Level-Mod Fields
+
+```cal
+FIELD integrity LEVEL 9 LIMIT 0..9
+```
+
+- `FIELD` = create a bounded domain.
+- `integrity` = field name.
+- `LEVEL 9` = current value.
+- `LIMIT 0..9` = allowed range.
+- Outside the limit = runtime error.
+
+## 5. Ethics Rules
+
+| Key | Passing Value |
+|---|---|
+| consent | `true` |
+| harm | `false` |
+| privacy | `true` or `"protected"` |
+| audit | `true` |
+| truth | `true` |
+| safety | `true` |
+
+## 6. Gate Pattern
+
+```cal
+ETHIC CHECK consent = true
+ETHIC CHECK harm = false
+ETHIC CHECK privacy = true
+
+GATE forward WITH ETHIC consent, harm, privacy DO
+  TRACE "gate passed"
+  SAY "approved"
+  YIELD "approved"
+END
+```
+
+A gate runs only if **all** required ethics checks pass.
+
+## 7. Sequential Order
+
+1. Start module.
+2. Declare fields.
+3. Declare ethics.
+4. Set variables.
+5. Evaluate conditions.
+6. Evaluate gates.
+7. Run SAY/TRACE/YIELD.
+8. Seal result.
+9. Release with manifest.
+
+## 8. CLI Commands
+
+```bash
+python -m cal07.cli run source.csa --json
+python -m cal07.cli ast source.csa
+python -m cal07.cli seal source.csa
+python -m cal07.cli format source.csa
+python -m cal07.cli transpile source.csa --out source.py
+python scripts/create_release_manifest.py
+```
+
+## 9. Applied Science Template
+
+```cal
+MAKE module applied_science_test DO
+  FIELD signal LEVEL 7 LIMIT 0..9
+  FIELD boundary LEVEL 8 LIMIT 0..9
+
+  ETHIC CHECK consent = true
+  ETHIC CHECK harm = false
+  ETHIC CHECK privacy = "protected"
+  ETHIC CHECK truth = true
+  ETHIC CHECK safety = true
+
+  SET result AS text = "testable workflow accepted"
+
+  WHEN signal >= 6 THEN
+    GATE experiment WITH ETHIC consent, harm, privacy, truth, safety DO
+      TRACE "bounded experiment ran"
+      SAY result
+      YIELD result
+    END
+  ELSE
+    YIELD "signal too low for experiment"
+  END
+END
+```
+
+## 10. Memory Hooks
+
+- FIELD = bounded variable.
+- GATE = permission block.
+- TRACE = audit trail.
+- YIELD = final answer.
+- SEAL = source integrity lock.
+- RELEASE = packaged, hashed build identity.
